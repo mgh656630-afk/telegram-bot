@@ -153,7 +153,12 @@ def handle_messages(message):
 
     # 2. الروايات والإبداع
     elif text == "📖 الروايات":
-        send_file(chat_id, "2242.pdf")
+        markup = types.InlineKeyboardMarkup()
+        btn1 = types.InlineKeyboardButton("📖 قيامة الروح", callback_data="novel_2242")
+        btn2 = types.InlineKeyboardButton("📖 ليڤوداون", callback_data="novel_levodawn")
+        markup.add(btn1, btn2)
+        bot.send_message(chat_id, "اختر الرواية التي تود قراءتها:", reply_markup=markup)
+
     
     elif text == "✨ عالم الإبداع":
         bot.send_message(chat_id, random.choice(CREATIVE_LIST))
