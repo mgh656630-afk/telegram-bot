@@ -152,7 +152,7 @@ def handle_messages(message):
         bot.send_message(chat_id, "🧪 تفضل زميلي، اختبار المحاضرة الثانية (تفاعلي).")
 
     # 2. الروايات والإبداع
-        elif text == "📖 الروايات":
+    elif text == "📖 الروايات":
         markup = types.InlineKeyboardMarkup()
         btn1 = types.InlineKeyboardButton("📖 قيامة الروح", callback_data="novel_2242")
         btn2 = types.InlineKeyboardButton("📖 ليڤوداون", callback_data="novel_levodawn")
