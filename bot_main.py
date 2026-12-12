@@ -201,7 +201,28 @@ def handle_messages(message):
         main_menu(chat_id, user_name)
 
 # ------------------ التشغيل ------------------
-
+@bot.callback_query_handler(func=lambda call: True)
+def callback_handler(call):
+    chat_id = call.message.chat.id
+    
+    if call.data == "check_subscription":
+        if check_sub(chat_id):
+            bot.answer_callback_query(call.id, "شكراً لاشتراكك! تم تفعيل البوت ✅")
+            main_menu(chat_id, call.from_user.first_name)
+        else:
+            bot.answer_callback_query(call.id, "❌ لم تشترك في جميع القنوات بعد!", show_alert=True)
+            
+    elif call.data == "consult_pharma":
+        bot.send_message(chat_id, "أهلاً بك زميلي الصيدلاني 💊.\nيرجى تحويل 100 ليرة (سيرياتيل كاش 43236225) وإرسال الإيصال لبدء الاستشارة.")
+    elif call.data == "consult_bac":
+        bot.send_message(chat_id, "بالتوفيق بطل البكالوريا 🎓.\nيرجى تحويل 100 ليرة (سيرياتيل كاش 43236225) وإرسال الإيصال لبدء الاستشارة.")
+    elif call.data == "novel_2242":
+        bot.answer_callback_query(call.id)
+        send_file(chat_id, "2242.pdf")
+    elif call.data == "novel_levodawn":
+        bot.answer_callback_query(call.id)
+        send_file(chat_id, "ليفوداون منقح كامل..._074521.pdf")
+        
 print("🚀 البوت اشتغل بنجاح!")
 bot.infinity_polling(timeout=10, long_polling_timeout=5)
 
