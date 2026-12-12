@@ -48,8 +48,7 @@ def send_file(chat_id, file_name, file_type="document"):
                 bot.send_document(chat_id, f, caption=f"📄 ملف: {file_name}")
     except Exception as e:
         print(f"Error: {e}")
-
-# ------------------ القوائم (Keyboards) ------------------
+        # ------------------ القوائم (Keyboards) ------------------
 
 def main_menu(chat_id, name=""):
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True, row_width=2)
@@ -97,8 +96,7 @@ def free_files_menu(chat_id):
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True, row_width=2)
     markup.add("📅 جدول 14 يوم", "📅 جدول 20 يوم", "📅 جدول رمضان", "🧲 نوطة مغناطيسية", "🔙 رجوع")
     bot.send_message(chat_id, "📂 الملفات المجانية والجداول:", reply_markup=markup)
-
-# ------------------ معالجة الرسائل ------------------
+    # ------------------ معالجة الرسائل ------------------
 
 @bot.message_handler(commands=["start"])
 def start(message):
@@ -146,14 +144,17 @@ def handle_messages(message):
     elif text == "اختبار المحاضرة الأولى":
         send_file(chat_id, "Organic_Ch1_Quiz.html")
         bot.send_message(chat_id, "🧪 تفضل زميلي، اختبار المحاضرة الأولى (تفاعلي).")
-
     elif text == "اختبار المحاضرة الثانية":
         send_file(chat_id, "Organic_Ch2_Quiz.html")
         bot.send_message(chat_id, "🧪 تفضل زميلي، اختبار المحاضرة الثانية (تفاعلي).")
 
     # 2. الروايات والإبداع
     elif text == "📖 الروايات":
-        send_file(chat_id, "2242.pdf")
+        markup = types.InlineKeyboardMarkup()
+        btn_novel1 = types.InlineKeyboardButton("📖 قيامة الروح", callback_data="novel_2242")
+        btn_novel2 = types.InlineKeyboardButton("📖 ليڤوداون", callback_data="novel_levodawn")
+        markup.add(btn_novel1, btn_novel2)
+        bot.send_message(chat_id, "اختر الرواية التي تود قراءتها:", reply_markup=markup)
     
     elif text == "✨ عالم الإبداع":
         bot.send_message(chat_id, random.choice(CREATIVE_LIST))
@@ -212,7 +213,13 @@ def callback_handler(call):
     elif call.data == "consult_bac":
         bot.send_message(chat_id, "بالتوفيق بطل البكالوريا 🎓.\nيرجى تحويل 100 ليرة (سيرياتيل كاش 43236225) وإرسال الإيصال لبدء الاستشارة.")
 
+    elif call.data == "novel_2242":
+        bot.answer_callback_query(call.id)
+        send_file(chat_id, "2242.pdf")
+    elif call.data == "novel_levodawn":
+        bot.answer_callback_query(call.id)
+        send_file(chat_id, "ليفوداون منقح كامل..._074521.pdf")
+
 if __name__ == "__main__":
     print("🚀 البوت انطلق بتحديثات 'غيث' الجديدة.. بالتوفيق!")
     bot.infinity_polling()
-    
